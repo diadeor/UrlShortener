@@ -59,6 +59,7 @@ export const signUp = async (req, res, next) => {
 export const signIn = async (req, res, next) => {
   try {
     const { username, email, password } = req.body;
+    console.log(req.body);
 
     if (!password || (!email && !username)) throwError("All fields are required", 400);
 

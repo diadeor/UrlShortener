@@ -8,8 +8,18 @@ import userRouter from "./routes/user.route.js";
 import shortenRouter from "./routes/shorten.route.js";
 import errorHandler from "./middlewares/error.middleware.js";
 import authUser from "./middlewares/auth.middleware.js";
+import cors from "cors";
 
 const app = express();
+
+// Cors
+app.use(
+  cors({
+    origin: ["https://website.vercel.app", "http://localhost:5173"],
+    methods: ["GET", "POST", "PUT", "DELETE"],
+    credentials: true,
+  }),
+);
 
 // Middlewares
 app.use(cookieParser());
